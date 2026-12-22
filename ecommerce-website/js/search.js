@@ -1,0 +1,3 @@
+import {PRODUCTS} from './products.js';
+export function searchProducts({query='',category='',min=0,max=Infinity,brand='',rating=0,sort='relevance'}={}){let list=PRODUCTS.filter(p=>(!query||`${p.name} ${p.brand} ${p.category}`.toLowerCase().includes(query.toLowerCase()))&&(!category||p.category.toLowerCase()===category.toLowerCase())&&p.price>=min&&p.price<=max&&(!brand||p.brand===brand)&&p.rating>=rating);if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);if(sort==='rating')list.sort((a,b)=>b.rating-a.rating);return list}
+export function suggestions(query){if(!query)return[];return PRODUCTS.filter(p=>p.name.toLowerCase().includes(query.toLowerCase())||p.category.toLowerCase().includes(query.toLowerCase())).slice(0,5)}

@@ -1,0 +1,1 @@
+const KEY='shopx_wishlist';export const getWishlist=()=>JSON.parse(localStorage.getItem(KEY)||'[]');export function toggleWish(id){const a=getWishlist(),i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);localStorage.setItem(KEY,JSON.stringify(a));window.dispatchEvent(new Event('wishlist-updated'));return i<0}export const isWished=id=>getWishlist().includes(id);
